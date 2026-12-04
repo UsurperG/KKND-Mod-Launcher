@@ -1,0 +1,177 @@
+[
+  {
+    "address": "0x409b02",
+    "expected": "8b8674020000",
+    "kind": "jump",
+    "target": "ap_pick_hook",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x409c55",
+    "expected": "8b8674020000",
+    "kind": "jump",
+    "target": "ap_advance_a",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x409c87",
+    "expected": "8b9674020000",
+    "kind": "jump",
+    "target": "ap_advance_b",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x425391",
+    "expected": "85c0a380a34700",
+    "kind": "jump",
+    "target": "mt_goal_keepalive",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x4253ae",
+    "expected": "3d00000080",
+    "kind": "jump",
+    "target": "mt_campaign_poll",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x425352",
+    "expected": "e879faffff",
+    "kind": "call",
+    "target": "mt_kaos_poll",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x42553d",
+    "expected": "e88efcffff",
+    "kind": "call",
+    "target": "mt_outcome_dispatch",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x405967",
+    "expected": "e884000100",
+    "kind": "call",
+    "target": "mt_convoy_initialize",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40596c",
+    "expected": "8bceff5640",
+    "kind": "jump",
+    "target": "mt_convoy_update",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x44c7e4",
+    "expected": "898630010000",
+    "kind": "jump",
+    "target": "mt_target_created",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x4073b5",
+    "expected": "6a506800000080",
+    "kind": "jump",
+    "target": "mt_prison_custom",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40977f",
+    "expected": "e8cc9f0100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40979f",
+    "expected": "e8ac9f0100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x409e14",
+    "expected": "e837990100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x409e5d",
+    "expected": "e8ee980100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x409e9f",
+    "expected": "e8ac980100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40a051",
+    "expected": "e8fa960100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40a4c6",
+    "expected": "e885920100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40a661",
+    "expected": "e8ea900100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40a87c",
+    "expected": "e8cf8e0100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40a9fd",
+    "expected": "e84e8d0100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40af59",
+    "expected": "e8f2870100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x40b0b7",
+    "expected": "e894860100",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x42e055",
+    "expected": "e8f656ffff",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  },
+  {
+    "address": "0x42e13f",
+    "expected": "e80c56ffff",
+    "kind": "call",
+    "target": "mt_guard_stock_event",
+    "owner": "KKND.Triggers"
+  }
+]

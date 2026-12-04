@@ -1,0 +1,68 @@
+[
+  {
+    "address": "0x446703",
+    "expected": "8b 90 b4 f2 46 00 89 56 24",
+    "kind": "jump",
+    "target": "mc_editor_register_cost"
+  },
+  {
+    "address": "0x44670c",
+    "expected": "8b 80 08 f3 46 00 89 7e 04",
+    "kind": "jump",
+    "target": "mc_editor_register_time"
+  },
+  {
+    "address": "0x409f21",
+    "expected": "8b 1c 95 08 f3 46 00",
+    "kind": "jump",
+    "target": "mc_editor_ai_time"
+  },
+  {
+    "address": "0x409f50",
+    "expected": "8b 04 8d b4 f2 46 00",
+    "kind": "jump",
+    "target": "mc_price_ai_tower"
+  },
+  {
+    "address": "0x40994a",
+    "expected": "8b 88 08 f3 46 00",
+    "kind": "jump",
+    "target": "mc_editor_ai_order_time"
+  },
+  {
+    "address": "0x409a60",
+    "expected": "8b 8a 08 f3 46 00",
+    "kind": "jump",
+    "target": "mc_editor_ai_queue_time"
+  },
+  {
+    "address": "0x409b7f",
+    "expected": "8b 80 08 f3 46 00",
+    "kind": "jump",
+    "target": "mc_editor_ai_plan_time"
+  },
+  {
+    "address": "0x409933",
+    "expected": "3b d0 0f 85 b0 00 00 00",
+    "kind": "jump",
+    "target": "mc_editor_tier_ai_request"
+  },
+  {
+    "address": "0x409aa4",
+    "expected": "39 6a 10 75 07",
+    "kind": "jump",
+    "target": "mc_editor_tier_ai_queue"
+  },
+  {
+    "address": "0x409bc9",
+    "expected": "3b 04 95 04 f3 46 00",
+    "kind": "jump",
+    "target": "mc_editor_tier_ai_plan"
+  },
+  {
+    "address": "0x409ed2",
+    "expected": "8b 47 14 8b 4f 10",
+    "kind": "jump",
+    "target": "mc_editor_tier_ai_build"
+  }
+]

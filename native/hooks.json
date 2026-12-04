@@ -1,0 +1,266 @@
+[
+  {
+    "address": "0x41a53b",
+    "expected": "e8 50 b0 00 00",
+    "target": "mc_refund_finalized",
+    "kind": "call"
+  },
+  {
+    "address": "0x41a605",
+    "expected": "e8 86 af 00 00",
+    "target": "mc_refund_finalized",
+    "kind": "call"
+  },
+  {
+    "address": "0x419a19",
+    "expected": "e8 72 bb 00 00",
+    "target": "mc_refund_finalized",
+    "kind": "call"
+  },
+  {
+    "address": "0x40fca6",
+    "expected": "8b 43 18 89 06",
+    "target": "mc_price_order",
+    "kind": "jump"
+  },
+  {
+    "address": "0x428156",
+    "expected": "8b 46 14 8b 4e 10",
+    "target": "mc_price_repeat",
+    "kind": "jump"
+  },
+  {
+    "address": "0x40fef3",
+    "expected": "8b 16 33 ff 89 54 24 10",
+    "target": "mc_price_progress",
+    "kind": "jump"
+  },
+  {
+    "address": "0x42d0dd",
+    "expected": "8b 90 b4 f2 46 00",
+    "target": "mc_price_tooltip",
+    "kind": "jump"
+  },
+  {
+    "address": "0x409989",
+    "expected": "8b 80 b4 f2 46 00",
+    "target": "mc_price_ai_request",
+    "kind": "jump"
+  },
+  {
+    "address": "0x409a57",
+    "expected": "8b 82 b4 f2 46 00",
+    "target": "mc_price_ai_queue",
+    "kind": "jump"
+  },
+  {
+    "address": "0x409b76",
+    "expected": "8b 98 b4 f2 46 00",
+    "target": "mc_price_ai_plan",
+    "kind": "jump"
+  },
+  {
+    "address": "0x409f95",
+    "expected": "8b 04 95 b4 f2 46 00",
+    "target": "mc_price_ai_build",
+    "kind": "jump"
+  },
+  {
+    "address": "0x444bd1",
+    "expected": "e8 4a 34 fe ff",
+    "target": "mc_oil_deposit",
+    "kind": "jump"
+  },
+  {
+    "address": "0x44c4db",
+    "expected": "ff 05 18 dc 47 00",
+    "target": "mc_ai_clock_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x44c206",
+    "expected": "89 1d 74 dc 47 00",
+    "target": "mc_mission_reset",
+    "kind": "jump"
+  },
+  {
+    "address": "0x44c821",
+    "expected": "89 46 18 8b 40 10",
+    "target": "mc_new_entity",
+    "kind": "jump"
+  },
+  {
+    "address": "0x4017a9",
+    "expected": "66 89 8b 90 00 00 00",
+    "target": "mc_shot_air",
+    "kind": "jump"
+  },
+  {
+    "address": "0x41865c",
+    "expected": "66 89 93 90 00 00 00",
+    "target": "mc_shot_infantry",
+    "kind": "jump"
+  },
+  {
+    "address": "0x4363ad",
+    "expected": "66 89 90 90 00 00 00",
+    "target": "mc_shot_fragment",
+    "kind": "jump"
+  },
+  {
+    "address": "0x436828",
+    "expected": "66 89 8e 90 00 00 00",
+    "target": "mc_shot_spray",
+    "kind": "jump"
+  },
+  {
+    "address": "0x44808a",
+    "expected": "66 89 93 90 00 00 00",
+    "target": "mc_shot_turret",
+    "kind": "jump"
+  },
+  {
+    "address": "0x448df7",
+    "expected": "66 89 8b 90 00 00 00",
+    "target": "mc_shot_tracking",
+    "kind": "jump"
+  },
+  {
+    "address": "0x402eec",
+    "expected": "50 57 ba e1 05 00 00 e8 58 08 02 00",
+    "target": "mc_veteran_building",
+    "kind": "jump"
+  },
+  {
+    "address": "0x41a4b9",
+    "expected": "50 57 ba e1 05 00 00 e8 8b 92 00 00",
+    "target": "mc_veteran_unit",
+    "kind": "jump"
+  },
+  {
+    "address": "0x41a5b5",
+    "expected": "50 57 ba e1 05 00 00 e8 8f 91 00 00",
+    "target": "mc_veteran_vehicle",
+    "kind": "jump"
+  },
+  {
+    "address": "0x401256",
+    "expected": "0f bf 91 8e 00 00 00",
+    "target": "mc_hit_air",
+    "kind": "jump"
+  },
+  {
+    "address": "0x402ef8",
+    "expected": "8b 8e 90 00 00 00",
+    "target": "mc_hit_building",
+    "kind": "jump"
+  },
+  {
+    "address": "0x41a4c5",
+    "expected": "8b 8e 90 00 00 00",
+    "target": "mc_hit_unit",
+    "kind": "jump"
+  },
+  {
+    "address": "0x41a5c1",
+    "expected": "8b 8e 90 00 00 00",
+    "target": "mc_hit_vehicle",
+    "kind": "jump"
+  },
+  {
+    "address": "0x421735",
+    "expected": "c744241401000000",
+    "target": "mc_save_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x421c2b",
+    "expected": "c744241801000000",
+    "target": "mc_load_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x43866c",
+    "expected": "50294800",
+    "target": "mc_save_list_path",
+    "kind": "pointer"
+  },
+  {
+    "address": "0x4387c5",
+    "expected": "50294800",
+    "target": "mc_save_list_path",
+    "kind": "pointer"
+  },
+  {
+    "address": "0x4388c5",
+    "expected": "50294800",
+    "target": "mc_save_list_path",
+    "kind": "pointer"
+  },
+  {
+    "address": "0x438792",
+    "expected": "65294800",
+    "target": "mc_save_slot_path",
+    "kind": "pointer"
+  },
+  {
+    "address": "0x438892",
+    "expected": "65294800",
+    "target": "mc_save_slot_path",
+    "kind": "pointer"
+  },
+  {
+    "address": "0x42362e",
+    "expected": "e8 6d 3e 00 00",
+    "target": "mc_frame_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x423660",
+    "expected": "e8 2b 81 01 00",
+    "target": "mc_present",
+    "kind": "call"
+  },
+  {
+    "address": "0x4123a2",
+    "expected": "e8 98 82 08 00",
+    "target": "mc_draw_hook",
+    "kind": "call"
+  },
+  {
+    "address": "0x42363d",
+    "expected": "e8 0e 4e 00 00",
+    "target": "mc_mouse_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x40ef77",
+    "expected": "8b742418bf05000000",
+    "target": "mc_crush_commit_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x40ea6a",
+    "expected": "8a04d0a860",
+    "target": "mc_crush_predict_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x4480cf",
+    "expected": "8b460889561c",
+    "target": "mc_turret_regular_hook",
+    "kind": "jump"
+  },
+  {
+    "address": "0x4480f1",
+    "expected": "8bcec74610207e4400",
+    "target": "mc_turret_regular_short",
+    "kind": "jump"
+  },
+  {
+    "address": "0x448e1f",
+    "expected": "8b46288b480c",
+    "target": "mc_turret_tracking_hook",
+    "kind": "jump"
+  }
+]

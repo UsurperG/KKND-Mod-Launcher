@@ -1,0 +1,8 @@
+[
+  { "address": "0x43866c", "expected": "88 bb 46 00", "target": "mc_save_list_path", "kind": "pointer" },
+  { "address": "0x4387c5", "expected": "88 bb 46 00", "target": "mc_save_list_path", "kind": "pointer" },
+  { "address": "0x4388c5", "expected": "88 bb 46 00", "target": "mc_save_list_path", "kind": "pointer" },
+  { "address": "0x438792", "expected": "54 bb 46 00", "target": "mc_save_slot_path", "kind": "pointer" },
+  { "address": "0x438892", "expected": "54 bb 46 00", "target": "mc_save_slot_path", "kind": "pointer" },
+  { "address": "0x4123a2", "expected": "a1 88 98 47 00", "target": "mc_draw_hook", "kind": "jump" }
+]

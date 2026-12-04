@@ -1,0 +1,14 @@
+[
+  {"address":"0x409ca7","expected":"8b3d80a24700bd02000000","kind":"jump","target":"mc_original_airstrike_update","owner":"KKND.Original"},
+  {"address":"0x40b85c","expected":"a178784700","kind":"jump","target":"mc_original_airstrike_init","owner":"KKND.Original"},
+  {"address":"0x409d4b","expected":"e890160000","kind":"call","target":"mc_original_airstrike_target","owner":"KKND.Original"},
+  {"address":"0x409d15","expected":"8b4e788d4678","kind":"jump","target":"mc_original_airstrike_facilities","owner":"KKND.Original"},
+  {"address":"0x409d66","expected":"e8b52b0400","kind":"call","target":"mc_original_airstrike_spawn","owner":"KKND.Original"},
+  {"address":"0x409d71","expected":"e82a550000","kind":"call","target":"mc_original_airstrike_jitter","owner":"KKND.Original"},
+  {"address":"0x409d9c","expected":"e8ff540000","kind":"call","target":"mc_original_airstrike_jitter","owner":"KKND.Original"},
+  {"address":"0x441698","expected":"3bc87d028bc1c3","kind":"jump","target":"mc_original_research","owner":"KKND.Original"},
+  {"address":"0x4075e9","expected":"a188c64700","kind":"jump","target":"mc_original_bunker_contents","owner":"KKND.Original"},
+  {"address":"0x407636","expected":"a188c64700","kind":"jump","target":"mc_original_bunker_random","owner":"KKND.Original"},
+  {"address":"0x40769a","expected":"a1108b4600","kind":"jump","target":"mc_original_bunker_tanker","owner":"KKND.Original"},
+  {"address":"0x401710","expected":"8b57088bd8","kind":"jump","target":"mc_original_airstrike_bomb_created","owner":"KKND.Original"}
+]
