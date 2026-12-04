@@ -17,6 +17,8 @@ extern void F cb_build_init(P,U,U,U),cb_construct(P,P),cb_sequence(P,U,U);
 extern void cb_original_ctor(P);
 extern void cb_schedule(P,U,U);
 extern B cb_finish_address[],cb_event_address[],cb_idle_address[],cb_wait_address[];
+I cb_active(void);
+static I cb_ctor_allowed(U,U);
 
 /* Store callbacks only in the registration table, never in original save structures. */
 I mc_building_bind(U type,Policy policy){
@@ -38,7 +40,7 @@ void cb_ctor(P script){
  if(!e){
   /* Approve immediately before the common initialization point and commit the reservation within the same call. */
   Policy policy=cb_policies[type];U owner=V(sprite,0x7c)>>16;
-  if(!mc_is_active() || !policy || policy(0,type,owner,0)<=0){cb_remove_empty(sprite);return;}
+  if(!cb_active() || !cb_ctor_allowed(type,owner) || !policy || policy(0,type,owner,0)<=0){cb_remove_empty(sprite);return;}
   e=cb_entity_create(script);
   if(!e){policy(2,type,owner,0);cb_remove_empty(sprite);return;}
   V(script,0x34)=(U)cb_event_address;V(e,0x7c)=0;
@@ -57,3 +59,4 @@ void F cb_finish(P e){
  cb_sequence(PTR(e,0x5c),cb_definitions[type].idle,0);
  V(e,0x40)=(U)cb_idle_address;
 }
+#include "building-network.c"

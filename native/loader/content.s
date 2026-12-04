@@ -194,7 +194,13 @@ mc_entity_canonical:
     call mc_content_unit
     add esp, 4
     imul eax, eax, 100
+    cmp eax, 7900
+    jb .Cncanonical_original
     lea eax, [eax+cn_stats]
+    ret
+.Cncanonical_original:
+    # Existing entities continue reading the live original table, including translations and runtime changes.
+    lea eax, [eax+0x46f2a8]
     ret
 
 mc_editor_merge:

@@ -9,7 +9,7 @@ namespace KKND.Mods
     internal static class ModPolicy
     {
         internal static readonly string[] Features = { "rules.v1", "rules.editor.v1", "native.events.v1",
-            "native.entities.v1", "native.extensions.v1", "resources.redirect.v1", "dependencies.v1", "content.inherited.v1", ContentRegistry.BuildingFeature, AiContract.Feature, NativeExtensions.HookFeature, SharedHooks.Feature, SharedOptions.Feature, SharedOptions.ChoiceFeature, ExtensionPlatform.Feature, NetworkPlatform.Feature, NetworkPlatform.LobbyFeature, ClientPresentation.Feature, DynamicCombatStats.Feature, MapHudLayout.Feature };
+            "native.entities.v1", "native.extensions.v1", "resources.redirect.v1", "dependencies.v1", "content.inherited.v1", ContentRegistry.BuildingFeature, BuildingNetwork.Feature, AiContract.Feature, NativeExtensions.HookFeature, SharedHooks.Feature, SharedOptions.Feature, SharedOptions.ChoiceFeature, ExtensionPlatform.Feature, NetworkPlatform.Feature, NetworkPlatform.LobbyFeature, ClientPresentation.Feature, DynamicCombatStats.Feature, MapHudLayout.Feature };
         static bool Id(string value) { return value != null && Regex.IsMatch(value, "^[a-z0-9][a-z0-9._-]{0,63}$"); }
 
         // Require a minimum launcher version so older launchers cannot silently ignore new contracts.
@@ -17,6 +17,7 @@ namespace KKND.Mods
         {
             ClientPresentation.ValidateManifest(manifest);
             MapHudLayout.Validate(manifest);
+            BuildingNetwork.ValidateManifest(manifest);
             bool extended = manifest.dependencies != null || manifest.conflicts != null || manifest.loadAfter != null ||
                 manifest.loadBefore != null || manifest.requiredFeatures != null || manifest.gameFamilies != null || manifest.files != null;
             Version minimum;

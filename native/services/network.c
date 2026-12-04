@@ -33,6 +33,11 @@ U nx_digest[8],nx_modules,nx_enabled;
 U nx_lobby_modules;
 U nx_lobby_extended,nx_lobby_maximum[32];
 Module nx_callbacks[32];
+/* This internal adapter is connected only for registered buildings and does not reuse module slots or public APIs. */
+void (*nx_building_reset)(void);
+I (*nx_building_capture)(P,U,P);
+I (*nx_building_tick)(U);
+U (*nx_building_checksum)(void);
 static U status,reason,mask,leader,elapsed,tick,phase,seed;
 static U hello[6],peer_seed[6],received[6],last_hash[6],rng[32],host_rng[32];
 static Packet staged[6],outbox[64],approved[64];
@@ -199,6 +204,7 @@ U mcn_api_version(void){return 0x00010000;}
 I nx_rules_active(void){return mc_is_active() || (online() && status==2);}
 I nx_draw_active(void){return mc_is_active() || online();}
 void nx_reset(void){
+    if(nx_building_reset)nx_building_reset();
     status=reason=mask=leader=elapsed=tick=phase=seed=0;
     out_read=out_write=hello_sent=tx_sequence=hash_due=hash_tick=hash_value=queue_turn=0;
     clear(hello,sizeof(hello));clear(peer_seed,sizeof(peer_seed));clear(received,sizeof(received));
@@ -258,6 +264,7 @@ I nx_receive(void *script){
     if(!online() || !script || !*(U *)((B *)script+60))return 0;
     owner=*(U *)(*(U *)((B *)script+60)+24);if(owner<1 || owner>6)return 0;
     slot=owner-1;extern B host_commands[];p=host_commands+slot*13;
+    if(nx_building_capture && nx_building_capture(script,owner,p))return 1;
     if(p[0]!=254)return 0;
     if(!status){mask=peers();leader=0;while(leader<6 && !(mask&(1U<<leader)))leader++;status=1;}
     if(!(mask&(1U<<slot)) || pending[slot]){p[0]=0;fail(4);return 1;}
@@ -395,6 +402,7 @@ void nx_step(void){
         if(status!=2)return;mc_refresh_entities();mc_dirty=0;
     }
     tick++;
+    if(nx_building_tick && !nx_building_tick(tick)){fail(104);return;}
     for(U i=0;i<32 && status==2;i++)if(nx_modules&(1U<<i)){phase=i+1;nx_callbacks[i].tick(tick);phase=0;}
     if(status!=2)return;
     if(mc_dirty){mc_refresh_entities();mc_dirty=0;}
@@ -415,6 +423,7 @@ void nx_step(void){
     }
     if(status!=2)return;
     if(!(tick%60)){
+        if(nx_building_checksum)h=mix(h,nx_building_checksum());
         if(mc_tier_enabled)h=mix(h,tier_fingerprint());
         /* Include draws with no payout so differences in random consumption trigger the existing synchronization error. */
         for(U i=0;i<7;i++){h=mix(h,mc_oil_rng[i]);h=mix(h,mc_refund_rng[i]);}

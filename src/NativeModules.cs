@@ -121,7 +121,7 @@ namespace KKND.Mods
             if (data == null || !(data.abiVersion == 2 || entityApi || extensionApi) || data.id != entry.Manifest.id ||
                 (!entityApi && !extensionApi && (data.profiles == null || !data.profiles.Contains(profile))))
                 throw new InvalidDataException("모듈 API, ID 또는 게임 프로필이 호환되지 않습니다.");
-            var supported = new[] { "entity.identity.v1", "combat.damage-credit.v1", "stats.entity.v1", "combat.crush-policy.v1", "combat.turret-timing.v1", "save.entity-state.v1", "ui.text.v1", ContentRegistry.BuildingFeature, AiContract.Feature, KKND.Mods.SharedHooks.Feature, SharedOptions.Feature, SharedOptions.ChoiceFeature, ExtensionPlatform.Feature, NetworkPlatform.Feature, NetworkPlatform.LobbyFeature, ClientPresentation.Feature, DynamicCombatStats.Feature, MapHudLayout.Feature };
+            var supported = new[] { "entity.identity.v1", "combat.damage-credit.v1", "stats.entity.v1", "combat.crush-policy.v1", "combat.turret-timing.v1", "save.entity-state.v1", "ui.text.v1", ContentRegistry.BuildingFeature, BuildingNetwork.Feature, AiContract.Feature, KKND.Mods.SharedHooks.Feature, SharedOptions.Feature, SharedOptions.ChoiceFeature, ExtensionPlatform.Feature, NetworkPlatform.Feature, NetworkPlatform.LobbyFeature, ClientPresentation.Feature, DynamicCombatStats.Feature, MapHudLayout.Feature };
             if ((entityApi || extensionApi) && (data.capabilities == null || data.capabilities.Any(x => !supported.Contains(x)) ||
                 String.IsNullOrWhiteSpace(data.saveContract))) throw new InvalidDataException("모듈에서 요구한 개체 기능 또는 저장 계약을 지원하지 않습니다.");
             var code = Convert.FromBase64String(data.code ?? "");
@@ -158,6 +158,7 @@ namespace KKND.Mods
             SharedOptions.Validate(data,entry.Manifest);
             ExtensionPlatform.Validate(data,entry.Manifest);
             NetworkPlatform.Validate(data,entry.Manifest);
+            BuildingNetwork.ValidateModule(entry.Manifest,data);
             ClientPresentation.Validate(data,entry.Manifest);
             foreach (string name in new[] { data.statCallback, data.saveCallback, data.loadCallback, data.indexSymbol })
                 if (name != null && !data.symbols.ContainsKey(name)) throw new InvalidDataException("모듈 진입점이 없습니다.");

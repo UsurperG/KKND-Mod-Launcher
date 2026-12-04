@@ -146,6 +146,7 @@ namespace KKND.Mods
             root = Path.GetFullPath(root);
             var mods = ordered.Where(x => x.Enabled && !BuiltinGameplay.Replaces(x.Manifest)).ToArray();
             ModCatalog.ValidateSelection(mods);
+            multiplayer=multiplayer || BuildingNetwork.AutoEnable(mods);
             var content=ContentRegistry.Resolve(mods);
             var originalProfile = Identify(root);
             var sourceBundle=content.HasBuildings ? ContentRegistry.BuildingRuntime : content.Active ? ContentRegistry.Runtime : Bundle;

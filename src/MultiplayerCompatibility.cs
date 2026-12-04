@@ -17,7 +17,8 @@ namespace KKND.Mods
         internal static string NativeRestriction(NativeModule module,Manifest manifest=null)
         {
             if(module==null)return "unreadable";
-            if((module.events ?? new System.Collections.Generic.Dictionary<string,string>()).Keys.Any(x=>x!="0" && x!="4" && x!="7" && x!="8" && !(x=="6" && NetworkPlatform.LobbyOptionsSupported(module))))return "simulation";
+            bool buildingNetwork=BuildingNetwork.Enabled(manifest,module);
+            if((module.events ?? new System.Collections.Generic.Dictionary<string,string>()).Keys.Any(x=>x!="0" && x!="4" && x!="7" && x!="8" && !(x=="6" && NetworkPlatform.LobbyOptionsSupported(module)) && !(buildingNetwork && (x=="1" || x=="6"))))return "simulation";
             if((module.statCallback!=null || module.entityStatCallback!=null) && !NetworkPlatform.Enabled(module))return "statistics";
             if(module.aiDecisionCallback!=null || module.aiRequestCallback!=null ||
                 (module.capabilities ?? new string[0]).Contains(AiContract.Feature))return "ai";
@@ -52,7 +53,9 @@ namespace KKND.Mods
             var m=entry.Manifest;
             if((m.rules ?? new RuleDefinition[0]).Length>0 && !NetworkPlatform.RulesSupported(m))return "statistics";
             if((m.units ?? new UnitRegistration[0]).Length>0 || (m.factions ?? new FactionRegistration[0]).Length>0 ||
-                (m.factionAssignments ?? new FactionAssignment[0]).Length>0)return "content";
+                (m.factionAssignments ?? new FactionAssignment[0]).Length>0) {
+                if(!BuildingNetwork.ContentSupported(m))return "content";
+            }
             if((m.requiredFeatures ?? new string[0]).Contains(AiContract.Feature))return "ai";
             if((m.requiredFeatures ?? new string[0]).Contains(SharedOptions.Feature) && !(m.requiredFeatures ?? new string[0]).Contains(NetworkPlatform.LobbyFeature) && !ClientPresentation.Requested(m))return "options";
             if(m.runtime!="native-v1")return null;

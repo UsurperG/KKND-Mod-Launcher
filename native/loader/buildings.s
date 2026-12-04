@@ -18,10 +18,28 @@ cb_sequence:
     jmp 0x427200
 cb_schedule:
     jmp 0x445390
+cb_sprite_spawn:
+    jmp 0x44c920
+cb_nearby:
+    jmp 0x40ed60
+cb_terrain:
+    jmp 0x40edc0
+cb_research_cap:
+    jmp 0x441650
+cb_original_command:
+    mov ecx, [0x468b10]
+    jmp 0x448f46
+.set cb_singleplayer, game_468b10
+.set cb_map_width, game_4793a8
+.set cb_map_height, game_478a5c
+.set cb_resources, game_47a3a0
+.set cb_roster, game_47a730
+.set cb_commands, game_47ca30
 .set cb_finish_address, game_4072d0
 .set cb_event_address, game_4071e0
 .set cb_idle_address, game_403660
 .set cb_wait_address, game_402ac0
+.set cb_hq_finish_address, game_431670
 
 cb_finish_hook:
     push ecx
@@ -50,7 +68,7 @@ cb_event_hook:
     mov eax, [esi+0x8c]
     jmp 0x4071ea
 
-# Keep the original hut's neutral check; apply owner relationships to registered buildings.
+# Preserve the original hut neutral check and apply owner relations to registered buildings.
 cb_enemy_hook:
     push ecx
     push edx
@@ -75,7 +93,7 @@ cb_ally_hook:
     jnz 0x44ce63
     mov eax, 1
     ret
-# Deferred construction registration in the input script also reads the new building's cost.
+# Read new building costs during deferred construction registration by the input script.
 cb_cost_hook:
     pushfd
     push ecx

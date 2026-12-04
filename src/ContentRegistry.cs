@@ -200,7 +200,8 @@ namespace KKND.Mods
             Action<int,int> pointer=(at,target)=>{put(at,unchecked((int)(bundle.codeBase+(uint)target)));relocations.Add(new NativeRelocation {offset=at,sign=1});};
             int table=bundle.symbols["cn_stats"],strings=bundle.symbols["cn_strings"],end=strings+65536;
             Func<string,int> text=value=>{var bytes=Encoding.ASCII.GetBytes(value+"\0");if(strings+bytes.Length>end)throw new InvalidDataException("Content string table is full.");int at=strings;NativeRuntime.Put(code,at,bytes);strings+=bytes.Length;return at;};
-            NativeRuntime.Put(code,table,image.Read(profile.addresses[0x46f2a8u.ToString()],7900));
+            // Keep original entries in the live game table and allocate only added entries, preserving translations and changes.
+            uint originalTable=profile.addresses[0x46f2a8u.ToString()];
             if(plan.HasBuildings)
             {
                 NativeRuntime.Put(code,bundle.symbols["cb_footprints"],image.Read(profile.addresses[0x46e5a0u.ToString()],27*24));
@@ -213,7 +214,7 @@ namespace KKND.Mods
             foreach(var u in plan.Units)
             {
                 int id=u.RuntimeId,basis=u.Definition.baseType,row=table+id*100,record=bundle.symbols["cn_units"]+id*32;
-                Buffer.BlockCopy(code,table+basis*100,code,row,100);
+                NativeRuntime.Put(code,row,image.Read(originalTable+(uint)(basis*100),100));
                 pointer(row+8,text(u.Definition.name));pointer(bundle.symbols["cn_unit_names"]+id*4,text(u.Id));
                 var building=u.Definition.building;
                 int producer=building==null ? BitConverter.ToInt32(code,row+92) : plan.Factions.Single(x=>x.RuntimeId==u.FactionId).BaseFaction==1 ? 58 : 59;

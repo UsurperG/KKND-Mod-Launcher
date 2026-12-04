@@ -33,6 +33,7 @@ namespace KKND.Mods
         public NativeModule module {get;set;}
         public GamePattern commandHook {get;set;}
         public NetworkLayout contentLayout {get;set;}
+        public NetworkLayout buildingLayout {get;set;}
     }
     internal static class NetworkPlatform
     {
@@ -120,7 +121,7 @@ namespace KKND.Mods
         static object[] RuntimeHashes()
         {
             var assembly=Assembly.GetExecutingAssembly();
-            return assembly.GetManifestResourceNames().Where(x=>new[]{"KKND.Core","KKND.Content","KKND.Shared","KKND.Overlay","KKND.Extensions","KKND.Network","KKND.Markers","KKND.Fog","KKND.AttackMove"}.Contains(x)).OrderBy(x=>x,StringComparer.Ordinal).Select(x=>{
+            return assembly.GetManifestResourceNames().Where(x=>new[]{"KKND.Core","KKND.Content","KKND.Buildings","KKND.Shared","KKND.Overlay","KKND.Extensions","KKND.Network","KKND.Markers","KKND.Fog","KKND.AttackMove"}.Contains(x)).OrderBy(x=>x,StringComparer.Ordinal).Select(x=>{
                 using(var input=assembly.GetManifestResourceStream(x))using(var output=new MemoryStream()){input.CopyTo(output);return (object)new {name=x,sha256=NativeRuntime.Hash(output.ToArray())};}
             }).ToArray();
         }
@@ -150,7 +151,7 @@ namespace KKND.Mods
             if(multiplayer)foreach(var entry in mods){string reason=Unsupported(entry,all.Where(x=>x.Data.id==entry.Manifest.id).Select(x=>x.Data).FirstOrDefault());if(reason!=null)throw new InvalidDataException(entry.Name+": "+reason);}
             var r=Resource();var data=r.module;var bytes=new List<byte>(code);var rel=new List<NativeRelocation>(bundle.relocations);
             // Do not overwrite the additional-unit core's wrapper and command locations with base-core locations.
-            NetworkLayout layout=bundle.symbols.ContainsKey("cn_stats") ? r.contentLayout : r;
+            NetworkLayout layout=bundle.symbols.ContainsKey("cb_definitions") ? r.buildingLayout : bundle.symbols.ContainsKey("cn_stats") ? r.contentLayout : r;
             if(layout==null)throw new InvalidDataException("Content network adapter layout is missing.");
             Func<int,int> allocate=count=>{while(bytes.Count%16!=0)bytes.Add(0);int at=bytes.Count;bytes.AddRange(new byte[count]);return at;};
             Action<int,int> put=(at,value)=>{var raw=BitConverter.GetBytes(value);for(int i=0;i<4;i++)bytes[at+i]=raw[i];};
@@ -160,6 +161,12 @@ namespace KKND.Mods
             foreach(var symbol in data.symbols)bundle.symbols.Add("KKND.Network::"+symbol.Key,start+symbol.Value);
             foreach(string name in Imports)bundle.symbols.Add(name,start+data.symbols[name]);
             Func<string,int> loc=name=>start+data.symbols[name];
+            if(multiplayer && bundle.symbols.ContainsKey("cb_network_enabled")) {
+                put(bundle.symbols["cb_network_enabled"],1);
+                pointer(bundle.symbols["cb_network_status"],loc("mcn_status"));
+                foreach(string name in new[]{"reset","capture","tick","checksum"})
+                    pointer(loc("nx_building_"+name),bundle.symbols["cb_network_"+name]);
+            }
             var image=new GameCompatibility.PeImage(gameImage);var bindings=data.bindings.ToDictionary(x=>x.Key,x=>image.ResolveBinding(x.Value));
             var originals=new Dictionary<string,int>();
             // Preserve offline code and save paths with a trampoline retaining the six-byte entry sequence.
@@ -276,7 +283,7 @@ namespace KKND.Mods
                 var local=new HashSet<string>(mods.Where(x=>ClientPresentation.Local(x.Manifest,all.Where(y=>y.Data.id==x.Manifest.id).Select(y=>y.Data).FirstOrDefault())).Select(x=>x.Manifest.id));
                 // Keep room fingerprints independent of translation and audio presence while still comparing actual shared module slots, rules and maps.
                 digest=NativeRuntime.Hash(Encoding.UTF8.GetBytes(json.Serialize(new {protocol=Feature,presentation=ClientPresentation.Feature,runtime=identity,runtimes=RuntimeHashes(),
-                    game=NativeRuntime.Hash(gameImage),mods=mods.Where(x=>!local.Contains(x.Manifest.id)).Select(x=>new {x.Manifest.id,x.Manifest.version,x.Manifest.moduleSha256,x.Manifest.rules}).ToArray(),
+                    game=NativeRuntime.Hash(gameImage),mods=mods.Where(x=>!local.Contains(x.Manifest.id)).Select(x=>new {x.Manifest.id,x.Manifest.version,x.Manifest.moduleSha256,x.Manifest.rules,x.Manifest.units,x.Manifest.factions,x.Manifest.factionAssignments}).ToArray(),
                     slots=modules.Select(x=>new{x.Data.id,x.Index}).ToArray(),
                     resources=files.Where(x=>!local.Contains(x.ModId)).Select(x=>new{x.Target,x.ModId,x.Sha256}).ToArray(),maps=Maps(root)})));
                 byte[] sha=NativeRuntime.Unhex(digest);for(int i=0;i<32;i++)bytes[loc("nx_digest")+i]=sha[i];

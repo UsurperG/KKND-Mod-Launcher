@@ -7,7 +7,8 @@ import subprocess
 import tempfile
 import launcher_compile as build
 
-REFERENCE_SHA = '21d9259f25e1c2a5e46cc63e9b3df34671f0930e6fb5cb48f97b33098b728c45'
+REFERENCE_SHA = '32d53468774566362adc83144b54083e70cad9aeb38259643c18ecaeda78cb8d'
+REFERENCE_SHAS = {REFERENCE_SHA, 'a7349d7e20bb79727763182cb568feab8631021dab2233d3a9d9e496ab2d1061'}
 RUNTIME = {
     'core': 'Core', 'content': 'Content', 'buildings': 'Buildings',
     'shared': 'Shared', 'extensions': 'Extensions', 'network': 'Network',
@@ -32,8 +33,8 @@ def main():
     if os.name != 'nt':
         parser.error('This build requires Windows.')
     reference = args.reference_launcher.resolve(strict=True)
-    if hashlib.sha256(reference.read_bytes()).hexdigest() != REFERENCE_SHA:
-        parser.error('Reference SHA-256 differs from the English 0.9.2 release.')
+    if hashlib.sha256(reference.read_bytes()).hexdigest() not in REFERENCE_SHAS:
+        parser.error('Reference SHA-256 differs from the English 0.9.5 release.')
     sources = sorted((build.ROOT / 'src').rglob('*.cs'))
     if not sources or not build.CSC.is_file():
         parser.error('Visual C# .NET Framework compiler or launcher sources unavailable.')
