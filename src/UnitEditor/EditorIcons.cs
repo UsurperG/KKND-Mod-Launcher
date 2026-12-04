@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace KKND.Mods
 {
-    // Use the connected game's original frames and map palette, treating color index zero as transparent.
+    // Read original game frames and map colors, keeping index zero transparent.
     internal static class EditorIcons
     {
         static int I(byte[] b,int at)
@@ -37,29 +37,8 @@ namespace KKND.Mods
             var result=new Dictionary<int,Bitmap>();
             string levels=Path.Combine(root,"LEVELS"),sprites=Path.Combine(levels,catalog.Profile.steam?"sprite_en.lvl":"640\\SPRITES.LVL");
             if(!File.Exists(sprites))return result;
-            byte[] data=Data(sprites),palette=null;int[] slots=Slots(data,"MOBD");
-            var folders=new[]{Path.Combine(levels,"640"),Path.Combine(levels,"single"),Path.Combine(levels,"multi")};
-            foreach(string folder in folders.Where(Directory.Exists))
-            {
-                foreach(string file in Directory.GetFiles(folder,"*.lvl").OrderBy(x=>x,StringComparer.OrdinalIgnoreCase))
-                {
-                    if(Path.GetFileName(file).IndexOf("sprite",StringComparison.OrdinalIgnoreCase)>=0)continue;
-                    try {byte[] map=Data(file);int start=Slots(map,"MAPD").First(x=>x>0);int layers=I(map,start),colors=I(map,start+4+layers*4);
-                        if(layers<1||layers>16||colors!=256)continue;
-                        int pos=start+8+layers*4;if(pos>map.Length-1024)continue;palette=map.Skip(pos).Take(1024).ToArray();break;}
-                    catch(InvalidDataException) { }
-                }
-                if(palette!=null)break;
-            }
+            byte[] data=Data(sprites),palette=ReadPalette(levels);int[] slots=Slots(data,"MOBD");
             if(palette==null)return result;
-            string multiplayer=Path.Combine(levels,"multi.pal");
-            if(File.Exists(multiplayer))
-            {
-                var lines=File.ReadAllLines(multiplayer).Where(x=>!String.IsNullOrWhiteSpace(x)).ToArray();
-                if(lines.Length==256)for(int n=0;n<256;n++)
-                {var parts=lines[n].Split((char[])null,StringSplitOptions.RemoveEmptyEntries);if(parts.Length!=3)throw new InvalidDataException("팔레트 형식이 다릅니다.");
-                    for(int c=0;c<3;c++)palette[n*4+c]=Byte.Parse(parts[c]);}
-            }
             foreach(var unit in catalog.Units)
             {
                 if(unit.Sprite<0||unit.Sprite>=slots.Length||slots[unit.Sprite]<=0)continue;
@@ -68,10 +47,83 @@ namespace KKND.Mods
             }
             return result;
         }
+        static byte[] ReadPalette(string levels)
+        {
+            byte[] palette=null;
+            var folders=new[]{Path.Combine(levels,"640"),Path.Combine(levels,"single"),Path.Combine(levels,"multi")};
+            foreach(string folder in folders.Where(Directory.Exists))
+            {
+                foreach(string file in Directory.GetFiles(folder,"*.lvl").OrderBy(x=>x,StringComparer.OrdinalIgnoreCase))
+                {
+                    if(Path.GetFileName(file).IndexOf("sprite",StringComparison.OrdinalIgnoreCase)>=0)continue;
+                    try {byte[] map=Data(file);Slots(map,"CPLC");int start=Slots(map,"MAPD").FirstOrDefault(x=>x>0);if(start==0)continue;
+                        int layers=I(map,start);if(layers<1||layers>16)continue;
+                        int colors=I(map,start+4+layers*4);if(colors!=256)continue;
+                        int pos=start+8+layers*4;if(pos>map.Length-1024)continue;palette=map.Skip(pos).Take(1024).ToArray();break;}
+                    catch(InvalidDataException) { }
+                }
+                if(palette!=null)break;
+            }
+            if(palette==null)return null;
+            string multiplayer=Path.Combine(levels,"multi.pal");
+            ApplyPlayerPalette(palette,multiplayer);
+            return palette;
+        }
+
+        // Replace only the first 16 player colors; preserve building and ground colors.
+        static void ApplyPlayerPalette(byte[] palette,string multiplayer)
+        {
+            if(!File.Exists(multiplayer)||new FileInfo(multiplayer).Length>16384)return;
+            try
+            {
+                var lines=File.ReadAllLines(multiplayer).Where(x=>!String.IsNullOrWhiteSpace(x)).ToArray();
+                if(lines.Length!=256)return;
+                var colors=new byte[16*3];
+                for(int n=0;n<16;n++)
+                {
+                    var parts=lines[n].Split((char[])null,StringSplitOptions.RemoveEmptyEntries);if(parts.Length!=3)return;
+                    for(int c=0;c<3;c++)if(!Byte.TryParse(parts[c],out colors[n*3+c]))return;
+                }
+                for(int n=0;n<16;n++)for(int c=0;c<3;c++)palette[n*4+c]=colors[n*3+c];
+            }
+            catch(IOException) { }
+            catch(UnauthorizedAccessException) { }
+        }
+
+        // Use completed idle sequences, skipping HQ deployment and hut fire.
+        static int FirstFrame(byte[] data,int start,int end,int animation)
+        {
+            int tableEnd=I(data,start+4),cursor=start;
+            if(tableEnd<start+8||tableEnd>end-28)return 0;
+            for(int sequence=0;sequence<=animation;sequence++)
+            {
+                if(cursor>tableEnd-8)return 0;
+                cursor+=4;
+                while(cursor<=tableEnd-4)
+                {
+                    int frame=I(data,cursor);cursor+=4;
+                    if(frame==0||frame==-1)break;
+                    if(frame<start||frame>end-28)return 0;
+                    if(sequence==animation)return frame;
+                }
+            }
+            return 0;
+        }
         static Bitmap Read(byte[] data,int[] slots,int slot,byte[] palette)
         {
+            using(var full=ReadFull(data,slots,slot,palette))
+            {
+                if(full==null)return null;
+                var icon=new Bitmap(48,48);using(var g=Graphics.FromImage(icon))
+                {g.InterpolationMode=InterpolationMode.NearestNeighbor;float scale=Math.Min(44f/full.Width,44f/full.Height);
+                    g.DrawImage(full,(48-full.Width*scale)/2,(48-full.Height*scale)/2,full.Width*scale,full.Height*scale);}return icon;
+            }
+        }
+        static Bitmap ReadFull(byte[] data,int[] slots,int slot,byte[] palette)
+        {
             int start=slots[slot],end=slots.Skip(slot+1).FirstOrDefault(x=>x>start);if(end==0)end=data.Length;
-            int frame=I(data,start+4);if(frame<start||frame>end-28)return null;
+            int animation=slot==13?2:slot==52||slot==33?1:0;
+            int frame=FirstFrame(data,start,end,animation);if(frame<start||frame>end-28)return null;
             int trps=I(data,frame+12);if(trps<start||trps>end-12||System.Text.Encoding.ASCII.GetString(data,trps,4)!="TRPS")return null;
             int flags=I(data,trps+4),image=I(data,trps+8);if(image<start||image>end-9)return null;
             int w=I(data,image),h=I(data,image+4);if(w<1||h<1||w>512||h>512)return null;
@@ -88,13 +140,13 @@ namespace KKND.Mods
                 }
             }
             else {if(pos>end-pixels.Length)return null;Array.Copy(data,pos,pixels,0,pixels.Length);}
-            using(var full=new Bitmap(w,h))
-            {
+            var full=new Bitmap(w,h);
+            try {
                 for(int y=0;y<h;y++)for(int x=0;x<w;x++)
                 {int index=pixels[y*w+((flags&1)==0?x:w-1-x)];if(index!=0)full.SetPixel(x,y,Color.FromArgb(palette[index*4],palette[index*4+1],palette[index*4+2]));}
-                var icon=new Bitmap(48,48);using(var g=Graphics.FromImage(icon))
-                {g.InterpolationMode=InterpolationMode.NearestNeighbor;float scale=Math.Min(44f/w,44f/h);g.DrawImage(full,(48-w*scale)/2,(48-h*scale)/2,w*scale,h*scale);}return icon;
+                return full;
             }
+            catch {full.Dispose();throw;}
         }
     }
 }

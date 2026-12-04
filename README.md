@@ -29,6 +29,7 @@ Place the launcher beside `KKND.exe` in a supported game installation.
 Put each mod in its own folder under `Mods`, then select and launch.
 Mods apply from top to bottom.
 
-Game files and external tools are not included. The public build uses
-replacement artwork. The embedded font license is in
+Game files and external tools are not included. The launcher reads menu
+artwork from the game beside it, with replacement artwork as a fallback.
+The embedded font license is in
 `assets/options-ko-font-license.txt`.

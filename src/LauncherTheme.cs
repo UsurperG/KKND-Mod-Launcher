@@ -18,9 +18,30 @@ namespace KKND.Mods
         public static readonly Color Muted = Color.FromArgb(157, 164, 148);
         public static readonly Color Green = Color.FromArgb(153, 184, 115);
         public static readonly Color Red = Color.FromArgb(225, 124, 93);
-        public static readonly Bitmap Brand = Load("KKND.Brand");
-        public static readonly Bitmap Battle = Load("KKND.Battle");
-        public static readonly Bitmap Metal = Brand.Clone(new Rectangle(235, 270, 175, 165), System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        public static Bitmap Brand = Load("KKND.Brand");
+        public static Bitmap Battle = Load("KKND.Battle");
+        public static Bitmap Metal = CreateMetal(Brand);
+
+        // Replace artwork before creating windows; retain embedded defaults if game data cannot be read.
+        internal static void UseGameArtwork(string root)
+        {
+            Bitmap brand, battle;
+            if (!LauncherGameArt.TryLoad(root, out brand, out battle)) return;
+            Bitmap metal;
+            try { metal = CreateMetal(brand); }
+            catch { brand.Dispose(); battle.Dispose(); throw; }
+            var previousBrand = Brand; var previousBattle = Battle; var previousMetal = Metal;
+            Brand = brand; Battle = battle; Metal = metal;
+            previousMetal.Dispose(); previousBrand.Dispose(); previousBattle.Dispose();
+        }
+
+        // Preserve the original crop and keep smaller replacement artwork within its actual bounds.
+        static Bitmap CreateMetal(Bitmap source)
+        {
+            int width = Math.Min(175, source.Width), height = Math.Min(165, source.Height);
+            int x = Math.Min(235, source.Width - width), y = Math.Min(270, source.Height - height);
+            return source.Clone(new Rectangle(x, y, width, height), System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        }
 
         static Bitmap Load(string name)
         {

@@ -96,7 +96,7 @@ namespace KKND.Mods
             layout.Controls.Add(grid,1,1);
             var right=new TableLayoutPanel {Dock=DockStyle.Fill,RowCount=2};right.RowStyles.Add(new RowStyle(SizeType.Percent,45));right.RowStyles.Add(new RowStyle(SizeType.Percent,55));
             summary.Dock=DockStyle.Fill;summary.Padding=new Padding(10);notes.Dock=DockStyle.Fill;notes.Padding=new Padding(10);notes.ForeColor=LauncherTheme.Muted;
-            notes.Text="입력한 수치를 고정값으로 적용합니다. 빈칸은 해당 항목을 변경하지 않습니다.\r\n\r\n저장하면 다음 게임 실행에 자동으로 반영됩니다.\r\n\r\n고정값 뒤의 모드 보정도 계속 적용됩니다. 변경 값은 편집값을 적용한 상태의 미리보기입니다.\r\n\r\n시간은 낮을수록 빠릅니다. 명중 기준은 실제 명중 확률과 다릅니다.\r\n\r\n원본 가격은 처치 경험치·사망 환급 기준으로 유지됩니다.";
+            notes.Text="바꿀 수치를 입력하세요.\r\n빈칸은 변경하지 않습니다.\r\n\r\n저장 후 다음 게임부터 적용됩니다.\r\n\r\n내보내기: 편집값을 파일로 저장\r\n불러오기: 저장한 편집값 열기";
             right.Controls.Add(summary);right.Controls.Add(notes);layout.Controls.Add(right,2,1);
             var buttons=new FlowLayoutPanel {Dock=DockStyle.Fill,FlowDirection=FlowDirection.RightToLeft,Padding=new Padding(0,18,0,0)};
             var save=new MetalButton {Text="저장",Width=P(110),Height=P(38),Primary=true};var cancel=new MetalButton {Text="취소",Width=P(100),Height=P(38)};

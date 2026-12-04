@@ -37,6 +37,7 @@ namespace KKND.Mods
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             string root = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            LauncherTheme.UseGameArtwork(root);
             Application.Run(new LauncherForm(root));
         }
     }

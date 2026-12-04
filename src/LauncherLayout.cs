@@ -35,9 +35,11 @@ namespace KKND.Mods
             var hero = new Rectangle(P(24), P(54), width - P(48), P(146));
             LauncherTheme.Fill(g, hero, LauncherTheme.Ink);
             var art = new Rectangle(P(407), P(54), width - P(431), P(146));
-            g.DrawImage(LauncherTheme.Battle, art, new Rectangle(0, 70, 640, 640 * art.Height / art.Width), GraphicsUnit.Pixel);
+            int artWidth = Math.Min(640, LauncherTheme.Battle.Width), artTop = Math.Min(70, LauncherTheme.Battle.Height - 1);
+            int artHeight = Math.Max(1, Math.Min(LauncherTheme.Battle.Height - artTop, artWidth * art.Height / art.Width));
+            g.DrawImage(LauncherTheme.Battle, art, new Rectangle(0, artTop, artWidth, artHeight), GraphicsUnit.Pixel);
             using (var dark = new LinearGradientBrush(art, Color.FromArgb(215, 13, 17, 13), Color.FromArgb(145, 13, 17, 13), 0f)) g.FillRectangle(dark, art);
-            g.DrawImage(LauncherTheme.Brand, R(25, 55, 382, 144), new Rectangle(0, 0, 640, 242), GraphicsUnit.Pixel);
+            g.DrawImage(LauncherTheme.Brand, R(25, 55, 382, 144), new Rectangle(0, 0, Math.Min(640, LauncherTheme.Brand.Width), Math.Min(242, LauncherTheme.Brand.Height)), GraphicsUnit.Pixel);
             using (var title = new Font("Bahnschrift", 24f, FontStyle.Bold))
                 LauncherTheme.Write(g, "MOD LAUNCHER", title, new Rectangle(P(440), P(81), width - P(480), P(44)), LauncherTheme.Text);
             LauncherTheme.Write(g, "모드를 선택하고 전장을 준비하세요.", Font, new Rectangle(P(443), P(134), width - P(480), P(24)), LauncherTheme.Brass);
