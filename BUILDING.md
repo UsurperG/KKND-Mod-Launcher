@@ -16,8 +16,8 @@ Git attributes preserve these input bytes across checkout configurations.
 
 - Release: [v0.9.7](https://github.com/UsurperG/KKND-Mod-Launcher/releases/tag/v0.9.7)
 - File: [KKND-Mod-Launcher-0.9.7-English-Portable.zip](https://github.com/UsurperG/KKND-Mod-Launcher/releases/download/v0.9.7/KKND-Mod-Launcher-0.9.7-English-Portable.zip)
-- ZIP SHA-256: `24e027686dba2b8bf413ef456d4d42454af6346b81636866fbcf0b18239bae0b`
-- `KKND Mod Launcher.exe` SHA-256: `8df07f484d5ce4b59455af0701d4a2246314a662bd0cb4e835cb2e2f170e7e3c`
+- ZIP SHA-256: `3ad1cde8ffc10f9df60ec54a0c6ffadfc9735bf995c6c8ad2860aff4595d3db9`
+- `KKND Mod Launcher.exe` SHA-256: `447baef7572c0a84bea362c9ea8ceb070ef84794ef577a710e23e685dd959364`
 
 These are different files and hashes. `fetch_reference.py` downloads the ZIP,
 checks both hashes, and extracts only the EXE into `build/reference`.
