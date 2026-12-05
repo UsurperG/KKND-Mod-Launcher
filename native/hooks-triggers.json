@@ -1,5 +1,26 @@
 [
   {
+    "address": "0x40a5d6",
+    "expected": "8b86b4020000",
+    "kind": "jump",
+    "target": "ab_minimum_hook",
+    "owner": "KKND.MapAI"
+  },
+  {
+    "address": "0x40a5f8",
+    "expected": "8b86c0020000",
+    "kind": "jump",
+    "target": "ab_power_hook",
+    "owner": "KKND.MapAI"
+  },
+  {
+    "address": "0x43838c",
+    "expected": "e8bfb3feff",
+    "kind": "call",
+    "target": "ab_research_event",
+    "owner": "KKND.MapAI"
+  },
+  {
     "address": "0x409b02",
     "expected": "8b8674020000",
     "kind": "jump",

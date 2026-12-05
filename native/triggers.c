@@ -63,6 +63,7 @@ static int zero_tail(const I32 *p,int first) {
 #include "trigger-state.h"
 #include "trigger-hud.h"
 #include "ai-map-profile.h"
+#include "ai-map-behavior.h"
 static int point(I32 x,I32 y) {
     return x>=0 && y>=0 && x<mt_host_width() && y<mt_host_height()
         && x<=8388607 && y<=8388607;
@@ -172,7 +173,7 @@ static int target_group_enabled(U32 id) {
 void mt_reset(void) {
     guard_reset();
     mh_reset();
-    ap_reset();
+    ap_reset();ab_reset();
     targets_reset();
     clear_words(&mt_state,sizeof(mt_state));
     clear_words(&mt_values,sizeof(mt_values));mt_version=0;
@@ -385,7 +386,7 @@ static int saved_valid(const Saved *v) {
     return 1;
 }
 int mt_save(void *handle) {
-    if(!ap_save(handle))return 0;
+    if(!ap_save(handle) || !ab_save(handle))return 0;
     if(!ensure())return mt_failed?0:1;
     mt_state.checksum=checksum(&mt_state,sizeof(Saved)-4);
     if(!mt_host_write(&mt_state,sizeof(Saved),handle))return 0;
@@ -396,7 +397,7 @@ int mt_save(void *handle) {
     return targets_write(handle);
 }
 int mt_load(void *handle) {
-    if(!ap_load(handle))return 0;
+    if(!ap_load(handle) || !ab_load(handle))return 0;
     if(!ensure())return mt_failed?0:1;
     if(!mt_host_read(&mt_staging,sizeof(Saved),handle) || !saved_valid(&mt_staging)
         || (mt_version==2 && (!mt_host_read(&mt_values_staging,sizeof(StateValues),handle) || !state_values_valid(&mt_values_staging,&mt_staging)))

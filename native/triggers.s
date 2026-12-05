@@ -17,6 +17,9 @@ mt_host_marker_asset:
 mt_host_hud_asset:
     mov ecx, offset mt_hud_tag
     jmp mt_find_asset
+ab_host_asset:
+    mov ecx, offset ab_asset_tag
+    jmp mt_find_asset
 ap_host_asset:
     mov ecx, offset ap_asset_tag
 mt_find_asset:
@@ -77,6 +80,9 @@ ap_pick_hook:
     pushfd
     pushad
     push esi
+    call ab_tick
+    add esp, 4
+    push esi
     call ap_pick
     add esp, 4
     popad
@@ -105,6 +111,7 @@ ap_advance_b:
     jmp game_409c8d
 .balign 4
 ap_asset_tag: .asciz "K1AP"
+ab_asset_tag: .asciz "K1AB"
 mt_hud_tag: .asciz "K1HD"
 
 # Determine hostile owners from the current human player's diplomacy matrix, excluding neutral ownership.

@@ -1,0 +1,2 @@
+# Preserve hash-pinned inputs and embedded text across Git configurations.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

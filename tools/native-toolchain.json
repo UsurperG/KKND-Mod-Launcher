@@ -1,0 +1,32 @@
+{
+  "platform": "Windows x64",
+  "downloads": [
+    {
+      "name": "python",
+      "version": "3.13.9",
+      "url": "https://www.python.org/ftp/python/3.13.9/python-3.13.9-embed-amd64.zip",
+      "sha256": "91d828c2da3a029b41699e918674a0cb379c02cf20dab9c501306885f837402a",
+      "filename": "python-3.13.9-embed-amd64.zip",
+      "bytes": 10926675,
+      "source": "https://www.python.org/downloads/release/python-3139/"
+    },
+    {
+      "name": "llvmlite",
+      "version": "0.44.0",
+      "url": "https://files.pythonhosted.org/packages/d0/81/e66fc86539293282fd9cb7c9417438e897f369e79ffb62e1ae5e5154d4dd/llvmlite-0.44.0-cp313-cp313-win_amd64.whl",
+      "sha256": "2fb7c4f2fb86cbae6dca3db9ab203eeea0e22d73b99bc2341cdf9de93612e930",
+      "filename": "llvmlite-0.44.0-cp313-cp313-win_amd64.whl",
+      "bytes": 30331193,
+      "source": "https://pypi.org/project/llvmlite/0.44.0/"
+    },
+    {
+      "name": "ziglang",
+      "version": "0.13.0",
+      "url": "https://files.pythonhosted.org/packages/e0/0c/66f4710aedf5544e15779ff9c6e770322986e15daf9299b1a4df0be19e09/ziglang-0.13.0-py3-none-win_amd64.whl",
+      "sha256": "b64b2aa936ebbfeecfbb2611df331a5474edebe1246b98c2f56d6ae4d58b71fc",
+      "filename": "ziglang-0.13.0-py3-none-win_amd64.whl",
+      "bytes": 80418705,
+      "source": "https://pypi.org/project/ziglang/0.13.0/"
+    }
+  ]
+}
